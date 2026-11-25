@@ -1,4 +1,4 @@
-<section class="hero hero-{{ section.settings.height }}">
+<section class="hero hero-{{ section.settings.height }} hero-text-{{ section.settings.text_position }}">
   {%- if section.settings.video != blank -%}
     {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: 'hero-img hero-video', image_size: '1600x' }}
   {%- elsif section.settings.image != blank -%}
@@ -28,6 +28,7 @@
     { "type": "image_picker", "id": "image", "label": "Image (used when there's no video)" },
     { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
     { "type": "select", "id": "height", "label": "Height", "options": [ { "value": "full", "label": "Full screen" }, { "value": "large", "label": "Large" }, { "value": "medium", "label": "Medium" } ], "default": "full" },
+    { "type": "select", "id": "text_position", "label": "Text position", "options": [ { "value": "bottom", "label": "Bottom" }, { "value": "top", "label": "Top" } ], "default": "bottom", "info": "Use Top when the person is in the lower half of the photo." },
     { "type": "text", "id": "title", "label": "Text (optional)", "default": "New drop" },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Shop now" },
     { "type": "url", "id": "button_link", "label": "Button link" }
