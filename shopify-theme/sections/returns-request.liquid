@@ -1,5 +1,6 @@
 {%- liquid
   assign wa = settings.whatsapp | remove: '+' | remove: ' ' | remove: '-'
+  assign policy_url = section.settings.policy_url | default: '/policies/refund-policy'
 -%}
 <section class="rr" id="rr-{{ section.id }}">
   <div class="rr-card">
@@ -81,7 +82,7 @@
     {%- endform -%}
 
     <div class="rr-links">
-      <a href="{{ section.settings.policy_url | default: '/policies/refund-policy' }}">
+      <a href="{{ policy_url }}" data-rr-open>
         <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M9.5 12h6 M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
         See our policy
       </a>
@@ -99,6 +100,45 @@
     <li><b>02</b><span>We confirm within 24h</span></li>
     <li><b>03</b><span>Courier picks it up</span></li>
   </ol>
+  <dialog class="rr-modal" id="rr-modal-{{ section.id }}" aria-labelledby="rr-mt-{{ section.id }}">
+    <div class="rr-m-head">
+      <div>
+        <h2 id="rr-mt-{{ section.id }}">Return &amp; Exchange Policy</h2>
+        <p>The short version. Read it before you send your request.</p>
+      </div>
+      <button type="button" class="rr-m-x" data-rr-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <div class="rr-m-body">
+      <div class="rr-m-hero">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <div><b>14-day window</b><p>You have <strong>14 days</strong> from delivery to request a return or exchange.</p></div>
+      </div>
+      <ul class="rr-m-list">
+        <li><b>Condition</b><span>Unworn, unwashed, with all original tags and packaging.</span></li>
+        <li><b>Try it at the door</b><span>Not for you? Return the whole package and only pay the shipping fee.</span></li>
+        <li><b>Full package only</b><span>Orders with more than one item are received or returned as a whole.</span></li>
+        <li><b>Exchanges</b><span>Depend on the size or item being in stock. If it's sold out, you get a refund.</span></li>
+        <li><b>Wrong or defective item</b><span>We cover all shipping. Send us a photo within 48 hours of delivery.</span></li>
+        <li><b>Refunds</b><span>Sent within 7 working days after we receive the item, via InstaPay, wallet or bank transfer. Shipping fees aren't refunded.</span></li>
+      </ul>
+      <a class="rr-m-full" href="{{ policy_url }}">Read the full policy &rarr;</a>
+    </div>
+    <div class="rr-m-foot">
+      <button type="button" class="btn btn-dark btn-block btn-big" data-rr-close>Got it, thanks</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function(){
+      var root=document.getElementById('rr-{{ section.id }}'); if(!root) return;
+      var d=root.querySelector('.rr-modal'); if(!d||!d.showModal) return;
+      root.querySelectorAll('[data-rr-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();d.showModal();});});
+      d.querySelectorAll('[data-rr-close]').forEach(function(b){b.addEventListener('click',function(){d.close();});});
+      d.addEventListener('click',function(e){if(e.target===d)d.close();});
+    })();
+  </script>
 </section>
 
 <style>
@@ -142,6 +182,28 @@
   .rr-steps{list-style:none;padding:0;margin:0;display:flex;gap:clamp(16px,4vw,48px);max-width:520px;width:100%;justify-content:space-between}
   .rr-steps li{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--grey)}
   .rr-steps b{font-size:11px;letter-spacing:.2em;color:var(--ink);font-weight:500}
+  .rr-modal{position:fixed;inset:0;margin:auto;height:fit-content;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:0;background:#fff;color:var(--ink);overflow:hidden;display:none;flex-direction:column}
+  .rr-modal[open]{display:flex;animation:rrIn .35s var(--ease,ease)}
+  .rr-modal::backdrop{background:rgba(17,17,17,.55);backdrop-filter:blur(2px)}
+  @keyframes rrIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .rr-m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 24px 18px;border-bottom:1px solid var(--line)}
+  .rr-m-head h2{font-size:18px;font-weight:500}
+  .rr-m-head p{font-size:13px;color:var(--grey);margin-top:4px}
+  .rr-m-x{width:36px;height:36px;flex:none;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;color:var(--ink)}
+  .rr-m-x:hover{background:var(--line)}
+  .rr-m-body{padding:20px 24px;overflow-y:auto}
+  .rr-m-hero{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--ink);padding:16px}
+  .rr-m-hero b{font-size:14px;font-weight:500}
+  .rr-m-hero p{font-size:13px;color:#444;margin-top:4px;line-height:1.55}
+  .rr-m-hero svg{flex:none;margin-top:1px}
+  .rr-m-hero strong{font-weight:600;color:var(--ink)}
+  .rr-m-list{list-style:none;padding:0;margin:8px 0 0}
+  .rr-m-list li{display:flex;flex-direction:column;gap:3px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .rr-m-list li:last-child{border-bottom:0}
+  .rr-m-list b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+  .rr-m-list span{font-size:13px;color:#555;line-height:1.55}
+  .rr-m-full{display:inline-block;margin-top:6px;font-size:13px;text-decoration:underline;color:#444}
+  .rr-m-foot{padding:16px 24px 24px;border-top:1px solid var(--line)}
   @media (max-width:520px){.rr-row{grid-template-columns:1fr}.rr-card{border-left:0;border-right:0}}
 </style>
 
