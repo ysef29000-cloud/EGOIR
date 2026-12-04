@@ -47,6 +47,7 @@
         {%- for block in section.blocks -%}{%- if block.type == 'point' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}{%- endfor -%}
       </ul>
     {%- endform -%}
+    <div class="pdp-apps">{%- for block in section.blocks -%}{%- if block.type == "@app" -%}{% render block %}{%- endif -%}{%- endfor -%}</div>
 
     {%- if partner -%}{% render 'set-offer', partner: partner %}{%- endif -%}
 
@@ -83,6 +84,7 @@
 {
   "name": "Product page",
   "blocks": [
+    { "type": "@app" },
     { "type": "point", "name": "Check line", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Cash on delivery available" } ] },
     { "type": "details", "name": "Product description tab", "limit": 1, "settings": [ { "type": "text", "id": "title", "label": "Title", "default": "Product details" } ] },
     { "type": "tab", "name": "Collapsible tab", "settings": [
